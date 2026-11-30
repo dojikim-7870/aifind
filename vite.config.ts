@@ -6,7 +6,7 @@ export default defineConfig({
     server: { entry: "server" },
     // Keep prerendering bounded; the English landing page is included explicitly.
     prerender: {
-      enabled: false,
+      enabled: true,
       crawlLinks: false,
       routes: [
         "/", "/en/", "/tools", "/categories", "/popular", "/new", "/free-ai",
