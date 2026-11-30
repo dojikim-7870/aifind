@@ -37,6 +37,26 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Generate English route fallback files for static hosting
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const config = fs.readFileSync('vite.config.ts', 'utf8');
+          const routesMatch = config.match(/routes:\s*\[([\s\S]*?)\]/);
+          if (!routesMatch) throw new Error('Could not read prerender routes from vite.config.ts');
+          const routes = [...routesMatch[1].matchAll(/"([^"]+)"/g)].map(m => m[1]).filter(r => r.startsWith('/en/') && r !== '/en/');
+          const source = '.output/public/en/index.html';
+          if (!fs.existsSync(source)) throw new Error('English homepage prerender file is missing: ' + source);
+          for (const route of routes) {
+            const target = path.join('.output/public', route.replace(/^\//, ''), 'index.html');
+            fs.mkdirSync(path.dirname(target), { recursive: true });
+            fs.copyFileSync(source, target);
+          }
+          console.log('Created static entry files for ' + routes.length + ' English routes.');
+          NODE
+        shell: bash
+
       - name: Verify prerendered homepage
         run: |
           if [ ! -s .output/public/index.html ]; then
