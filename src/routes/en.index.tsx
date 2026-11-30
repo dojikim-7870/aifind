@@ -52,7 +52,7 @@ export const Route = createFileRoute("/en/")({
       { title: "AIfind - Discover and Compare the Best AI Tools" },
       { name: "description", content: "Discover, compare, and choose AI tools for writing, image generation, video, coding, research, and productivity. Explore free and paid AI tools." },
       { name: "robots", content: "index,follow" },
-      { property: "og:title", content: "AIAtlas - Discover and Compare the Best AI Tools" },
+      { property: "og:title", content: "AIfind - Discover and Compare the Best AI Tools" },
       { property: "og:description", content: "Find the right AI tool for your work, creativity, and everyday life." },
       { property: "og:locale", content: "en_US" },
     ],
