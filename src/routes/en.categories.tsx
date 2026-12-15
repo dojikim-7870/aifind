@@ -77,7 +77,7 @@ function EnglishCategoriesPage() {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <p className="text-xs font-bold uppercase tracking-wider text-brand">CATEGORIES</p>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Browse AI Tools by Category</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Find the right AI tools for what you want to accomplish. Explore categories and use cases below.</p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Find the right AI tools for what you want to accomplish. Explore categories and practical use cases below.</p>
         </div>
       </header>
       <div className="mx-auto max-w-6xl space-y-10 px-4 py-10">
