@@ -50,6 +50,10 @@ jobs:
           if (!fs.existsSync(source)) throw new Error('English homepage prerender file is missing: ' + source);
           for (const route of routes) {
             const target = path.join('.output/public', route.replace(/^\//, ''), 'index.html');
+            if (fs.existsSync(target)) {
+              console.log('Keeping prerendered route: ' + route);
+              continue;
+            }
             fs.mkdirSync(path.dirname(target), { recursive: true });
             fs.copyFileSync(source, target);
           }
