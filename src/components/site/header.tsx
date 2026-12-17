@@ -12,6 +12,8 @@ const koreanNav = [
   { href: "/free-ai", label: "무료 AI" },
   { href: "/compare", label: "AI 비교" },
   { href: "/guides", label: "활용 가이드" },
+  { href: "/prompts", label: "AI 프롬프트" },
+  { href: "/workflows", label: "AI 활용 레시피" },
 ];
 
 const englishNav = [
@@ -22,6 +24,8 @@ const englishNav = [
   { href: "/en/free-ai", label: "Free AI" },
   { href: "/en/compare", label: "Compare" },
   { href: "/en/guides", label: "Guides" },
+  { href: "/en/prompts", label: "AI Prompts" },
+  { href: "/en/workflows", label: "AI Workflows" },
   { href: "/en/contact", label: "Submit AI" },
 ];
 
