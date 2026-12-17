@@ -19,19 +19,17 @@ const categories = {
 } as const;
 
 const workflowCategoryMap: Record<string, string[]> = {
-  // Workflow data uses broad category labels (ko/en), so map each visible
-  // navigation category to the corresponding stored labels and useful terms.
-  blog: ["콘텐츠", "content", "blog", "블로그"],
-  youtube: ["콘텐츠", "content", "youtube", "유튜브", "video", "영상"],
-  shorts: ["콘텐츠", "content", "short", "숏폼", "video", "영상"],
-  writing: ["콘텐츠", "content", "writing", "글쓰기"],
-  image: ["콘텐츠", "content", "image", "이미지", "design", "디자인"],
-  document: ["업무", "work", "document", "문서", "office", "보고서"],
-  meeting: ["업무", "work", "meeting", "회의"],
-  marketing: ["비즈니스", "business", "marketing", "마케팅"],
-  coding: ["개발", "development", "coding", "software", "개발"],
-  english: ["학습", "learning", "education", "language", "학습", "영어"],
-  travel: ["일상", "everyday", "daily", "travel", "일상", "여행"],
+  blog: ["blog", "블로그", "publishing", "article", "post", "뉴스레터"],
+  youtube: ["youtube", "유튜브", "video", "영상", "channel"],
+  shorts: ["shorts", "short", "쇼츠", "숏폼", "reels", "릴스", "vertical"],
+  writing: ["writing", "글쓰기", "copy", "카피", "draft", "writing"],
+  image: ["image", "이미지", "photo", "사진", "banner", "배너", "visual", "design"],
+  document: ["document", "문서", "report", "보고서", "presentation", "ppt", "slide", "슬라이드"],
+  meeting: ["meeting", "회의", "minutes", "회의록", "action items", "담당 업무"],
+  marketing: ["marketing", "마케팅", "campaign", "캠페인", "social", "sns", "customer", "고객"],
+  coding: ["development", "개발", "coding", "code", "website", "웹사이트", "app", "앱", "software"],
+  english: ["learning", "학습", "english", "영어", "study", "시험", "exam", "language"],
+  travel: ["everyday", "일상", "travel", "여행", "daily", "itinerary", "일정"],
 };
 
 export function PracticalLibrary({ locale, mode }: { locale: Locale; mode: Mode }) {
@@ -96,9 +94,15 @@ export function PracticalLibrary({ locale, mode }: { locale: Locale; mode: Mode 
           .join(" ")
           .toLowerCase();
         const categoryValue = item.category[locale];
+        const categorySearchText = [
+          categoryValue,
+          item.title[locale],
+          item.description[locale],
+          ...item.steps.map((step) => [step.title[locale], step.detail[locale], step.tool[locale]].join(" ")),
+        ].join(" ");
         return (
           (!query || searchable.includes(query.toLowerCase())) &&
-          matchesCategory(categoryValue, category) &&
+          matchesCategory(categorySearchText, category) &&
           (!onlySaved || saved.includes(item.id))
         );
       }),
