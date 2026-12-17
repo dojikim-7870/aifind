@@ -1,0 +1,1 @@
+import {createFileRoute} from "@tanstack/react-router";import {PracticalLibrary} from "@/components/practical-library";export const Route=createFileRoute("/workflows/")({head:()=>({meta:[{title:"AI 활용 레시피 20선 | AIFind"},{name:"description",content:"AI 도구 조합으로 실제 업무를 해결하는 단계별 활용 레시피 20개."}]}),component:()=> <PracticalLibrary locale="ko" mode="workflows"/>});
