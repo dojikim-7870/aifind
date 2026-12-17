@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 
 const columns = [
   { title: "AI 찾기", links: [{ to: "/tools", label: "AI 도구 찾기" }, { to: "/categories", label: "카테고리" }, { to: "/free-ai", label: "무료 AI" }, { to: "/compare", label: "AI 비교" }] },
-  { title: "콘텐츠", links: [{ to: "/guides", label: "활용 가이드" }, { to: "/popular", label: "인기 AI" }, { to: "/new", label: "신규 AI" }, { to: "/favorites", label: "찜한 AI" }] },
+  { title: "콘텐츠", links: [{ to: "/guides", label: "활용 가이드" }, { to: "/prompts", label: "AI 프롬프트 50선" }, { to: "/workflows", label: "AI 활용 레시피 20선" }, { to: "/popular", label: "인기 AI" }, { to: "/new", label: "신규 AI" }, { to: "/favorites", label: "찜한 AI" }] },
   { title: "AIfind", links: [{ to: "/about", label: "서비스 소개" }, { to: "/contact", label: "문의하기" }, { to: "/privacy", label: "개인정보처리방침" }, { to: "/terms", label: "이용약관" }] },
 ] as const;
 
@@ -24,6 +24,8 @@ export function Footer() {
               <a href="/en/categories" className="text-brand hover:underline">Categories</a>
               <a href="/en/compare" className="text-brand hover:underline">Compare</a>
               <a href="/en/guides" className="text-brand hover:underline">Guides</a>
+              <a href="/en/prompts" className="text-brand hover:underline">AI Prompts</a>
+              <a href="/en/workflows" className="text-brand hover:underline">AI Workflows</a>
               <a href="/en/contact" className="text-brand hover:underline">Contact</a>
               <a href="/#top" className="text-brand hover:underline">한국어 홈페이지</a>
             </nav>
