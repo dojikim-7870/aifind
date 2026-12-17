@@ -19,17 +19,19 @@ const categories = {
 } as const;
 
 const workflowCategoryMap: Record<string, string[]> = {
-  blog: ["content", "blog"],
-  youtube: ["content", "video", "youtube"],
-  shorts: ["content", "video", "short"],
-  writing: ["content", "writing"],
-  image: ["content", "image", "design"],
-  document: ["work", "document", "office"],
-  meeting: ["work", "meeting"],
-  marketing: ["business", "marketing"],
-  coding: ["development", "coding", "software"],
-  english: ["learning", "education", "language"],
-  travel: ["everyday", "daily", "travel"],
+  // Workflow data uses broad category labels (ko/en), so map each visible
+  // navigation category to the corresponding stored labels and useful terms.
+  blog: ["콘텐츠", "content", "blog", "블로그"],
+  youtube: ["콘텐츠", "content", "youtube", "유튜브", "video", "영상"],
+  shorts: ["콘텐츠", "content", "short", "숏폼", "video", "영상"],
+  writing: ["콘텐츠", "content", "writing", "글쓰기"],
+  image: ["콘텐츠", "content", "image", "이미지", "design", "디자인"],
+  document: ["업무", "work", "document", "문서", "office", "보고서"],
+  meeting: ["업무", "work", "meeting", "회의"],
+  marketing: ["비즈니스", "business", "marketing", "마케팅"],
+  coding: ["개발", "development", "coding", "software", "개발"],
+  english: ["학습", "learning", "education", "language", "학습", "영어"],
+  travel: ["일상", "everyday", "daily", "travel", "일상", "여행"],
 };
 
 export function PracticalLibrary({ locale, mode }: { locale: Locale; mode: Mode }) {
