@@ -1,0 +1,1 @@
+import {createFileRoute} from "@tanstack/react-router";import {PracticalLibrary} from "@/components/practical-library";export const Route=createFileRoute("/prompts/")({head:()=>({meta:[{title:"실전 AI 프롬프트 50선 | AIFind"},{name:"description",content:"업무와 일상에 바로 복사해 쓰는 한국어·영어 AI 프롬프트 50개."}]}),component:()=> <PracticalLibrary locale="ko" mode="prompts"/>});
