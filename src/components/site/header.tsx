@@ -28,7 +28,6 @@ const englishNav = [
   { href: "/en/prompts", label: "AI Prompts" },
   { href: "/en/workflows", label: "AI Workflows" },
   { href: "/en/mini-tools/prompt-generator", label: "AI Mini Tools" },
-  { href: "/en/contact", label: "Submit AI" },
 ];
 
 export function Header() {
