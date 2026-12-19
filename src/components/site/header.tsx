@@ -14,7 +14,7 @@ const koreanNav = [
   { href: "/guides", label: "활용 가이드" },
   { href: "/prompts", label: "AI 프롬프트" },
   { href: "/workflows", label: "AI 활용 레시피" },
-  { href: "/mini-tools/prompt-generator", label: "AI 미니 도구" },
+  { href: "/mini-tools", label: "AI 미니 도구" },
 ];
 
 const englishNav = [
@@ -27,7 +27,7 @@ const englishNav = [
   { href: "/en/guides", label: "Guides" },
   { href: "/en/prompts", label: "AI Prompts" },
   { href: "/en/workflows", label: "AI Workflows" },
-  { href: "/en/mini-tools/prompt-generator", label: "AI Mini Tools" },
+  { href: "/en/mini-tools", label: "AI Mini Tools" },
 ];
 
 export function Header() {
