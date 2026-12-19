@@ -14,6 +14,7 @@ const koreanNav = [
   { href: "/guides", label: "활용 가이드" },
   { href: "/prompts", label: "AI 프롬프트" },
   { href: "/workflows", label: "AI 활용 레시피" },
+  { href: "/mini-tools/prompt-generator", label: "AI 미니 도구" },
 ];
 
 const englishNav = [
@@ -26,6 +27,7 @@ const englishNav = [
   { href: "/en/guides", label: "Guides" },
   { href: "/en/prompts", label: "AI Prompts" },
   { href: "/en/workflows", label: "AI Workflows" },
+  { href: "/en/mini-tools/prompt-generator", label: "AI Mini Tools" },
   { href: "/en/contact", label: "Submit AI" },
 ];
 
@@ -42,47 +44,25 @@ export function Header() {
           <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand text-sm font-bold text-brand-foreground">A</span>
           <span className="truncate text-lg font-extrabold tracking-tight">AIFind<span className="text-brand">.kr</span></span>
         </Link>
-
         <nav className="hidden items-center gap-1 lg:flex">
-          {items.map((item) => (
-            <a key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
-              {item.label}
-            </a>
-          ))}
+          {items.map((item) => <a key={item.href} href={item.href} className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">{item.label}</a>)}
         </nav>
-
         <div className="flex shrink-0 items-center gap-1">
-          <Button asChild variant="ghost" size="sm">
-            <a href={isEnglish ? "/" : "/en/"}>{isEnglish ? "한국어" : "English"}</a>
-          </Button>
-          {!isEnglish && (
-            <>
-              <Button asChild variant="ghost" size="icon" aria-label="AI 도구 검색">
-                <Link to="/tools"><Search className="size-5" /></Link>
-              </Button>
-              <Button asChild variant="ghost" size="icon" aria-label="찜한 AI">
-                <Link to="/favorites"><Heart className="size-5" /></Link>
-              </Button>
-            </>
-          )}
+          <Button asChild variant="ghost" size="sm"><a href={isEnglish ? "/" : "/en/"}>{isEnglish ? "한국어" : "English"}</a></Button>
+          {!isEnglish && <>
+            <Button asChild variant="ghost" size="icon" aria-label="AI 도구 검색"><Link to="/tools"><Search className="size-5" /></Link></Button>
+            <Button asChild variant="ghost" size="icon" aria-label="찜한 AI"><Link to="/favorites"><Heart className="size-5" /></Link></Button>
+          </>}
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu"><Menu className="size-5" /></Button>
-            </SheetTrigger>
+            <SheetTrigger asChild><Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu"><Menu className="size-5" /></Button></SheetTrigger>
             <SheetContent side="right" className="w-[280px] p-0">
               <SheetTitle className="border-b px-5 py-4 text-base font-bold">{isEnglish ? "Menu" : "전체 메뉴"}</SheetTitle>
               <nav className="flex flex-col p-3">
-                {items.map((item) => (
-                  <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-accent">{item.label}</a>
-                ))}
-                {isEnglish ? (
-                  <a href="/" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground">한국어 홈페이지</a>
-                ) : (
-                  <>
-                    <Link to="/favorites" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-foreground">찜한 AI</Link>
-                    <Link to="/about" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground">서비스 소개</Link>
-                  </>
-                )}
+                {items.map((item) => <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-accent">{item.label}</a>)}
+                {isEnglish ? <a href="/" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground">한국어 홈페이지</a> : <>
+                  <Link to="/favorites" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-foreground">찜한 AI</Link>
+                  <Link to="/about" onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-muted-foreground">서비스 소개</Link>
+                </>}
               </nav>
             </SheetContent>
           </Sheet>
