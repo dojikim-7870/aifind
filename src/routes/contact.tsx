@@ -58,7 +58,8 @@ function ContactPage() {
             name="_subject"
             value="AIFind.kr 문의가 도착했습니다."
           />
-          <input type="hidden" name="_captcha" value="false" />
+          {/* 기본 CAPTCHA를 유지하고, 자동 입력 봇은 honeypot으로 걸러냅니다. */}
+          <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
           <input type="hidden" name="_template" value="table" />
           <input
             type="hidden"
