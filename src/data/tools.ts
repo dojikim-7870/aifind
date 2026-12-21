@@ -853,6 +853,41 @@ export const tools: AITool[] = [
     dateAdded: "2026-12-21", featured: false, isNew: true, freePlan: false, freeTrial: true, alternatives: ["suno"],
   },
 
+  {
+    id: "29", name: "EveryGen AI", slug: "everygen-ai",
+    description: "An AI creation workspace for generating images and videos from text or reference images.",
+    koreanDescription: "텍스트로 이미지를 만들고 참고 이미지를 편집하거나, 텍스트·이미지를 바탕으로 영상을 생성하는 AI 제작 서비스입니다. 가입 시 이미지 생성·편집용 20 크레딧을 1회 제공하며 30일 후 만료됩니다. 이후 크레딧 팩 또는 월간 구독이 필요할 수 있고, 영상 생성 비용은 모델·해상도·길이에 따라 달라집니다. everygen.ai와는 별개의 서비스입니다.",
+    categories: ["image", "video", "shorts", "ads"], useCases: ["youtube", "shorts", "marketing", "sns"],
+    targetUsers: ["영상 제작자", "숏폼 크리에이터", "마케터", "이미지 콘텐츠 제작자"],
+    pricing: "무료 체험", pricingDetails: "가입 시 이미지 생성·편집용 20 크레딧 1회 제공(30일 후 만료). 이후 일회성 크레딧 팩 또는 월간 구독 유료 플랜. 영상 생성은 모델·해상도·길이에 따라 크레딧 소모량이 다름.",
+    koreanSupport: "제한적", koreanNotes: ["한국어 UI 지원 여부는 확인되지 않음", "무료 20 크레딧은 이미지 생성·편집용으로 안내됨", "everygen.ai와는 별도 서비스"],
+    difficulty: "초급", website: "https://everygenai.org/",
+    features: ["텍스트 기반 이미지 생성", "참고 이미지 편집", "텍스트 기반 영상 생성", "이미지 기반 영상 생성", "AI 숏폼·광고 제작"],
+    koreanUseCases: ["쇼츠·릴스용 영상 소재 제작", "제품·서비스 광고 영상 시안", "참고 이미지를 활용한 이미지 편집", "SNS용 이미지와 짧은 영상 제작"],
+    pros: ["이미지와 영상 생성 기능 제공", "가입 시 이미지 생성·편집용 무료 크레딧 제공", "작업별 크레딧 비용을 확인할 수 있음"],
+    cons: ["무료 크레딧은 제한적이며 30일 후 만료", "영상 생성은 유료 크레딧이 필요할 수 있음", "한국어 UI 지원 여부가 명확하지 않음"],
+    tags: ["AI 이미지 생성", "AI 영상 생성", "이미지 편집", "텍스트 투 비디오", "숏폼"],
+    rating: 0, popularity: 20, dateAdded: "2026-12-21", featured: false, isNew: true,
+    freePlan: false, freeTrial: true, alternatives: ["vidkr", "vellm", "runway"],
+  },
+  {
+    id: "30", name: "I Code Easy", slug: "icodeeasy",
+    description: "An API gateway that helps developers connect coding agents to AI models and track token usage.",
+    koreanDescription: "Claude Code, Codex, Gemini CLI 등 개발용 AI 도구를 API 키 하나로 연결하고, 요청별 토큰 사용량과 캐시 비용을 확인할 수 있는 독립형 AI API 게이트웨이입니다. 사용량 기반 종량제 서비스이며, 확인 가능한 공식 요금 안내에서 무료 플랜은 확인되지 않았습니다.",
+    categories: ["coding", "automation", "data"], useCases: ["dev", "work"],
+    targetUsers: ["개발자", "AI 코딩 에이전트 사용자", "개발팀"],
+    pricing: "유료", pricingDetails: "토큰 사용량에 따른 종량제 과금. 공식 요금 안내에서 무료 플랜은 확인되지 않으므로 이용 전 최신 요금과 지원 모델을 확인하세요.",
+    koreanSupport: "좋음", koreanNotes: ["한국어 안내 페이지 제공", "요금은 모델·토큰 사용량에 따라 달라짐", "API 키와 결제 조건을 확인한 뒤 이용 권장"],
+    difficulty: "중급", website: "https://icodeeasy.ai/ko/",
+    features: ["API 키 하나로 여러 코딩 에이전트 연결", "Claude Code·Codex·Gemini CLI 지원 안내", "요청별 토큰 사용량 확인", "캐시 비용 확인"],
+    koreanUseCases: ["여러 AI 코딩 도구의 API 연결 관리", "개발 작업별 토큰 비용 확인", "코딩 에이전트 사용량과 비용 모니터링"],
+    pros: ["여러 코딩 에이전트 연결을 한곳에서 관리", "요청별 토큰 사용량과 캐시 비용 확인 가능", "한국어 안내 페이지 제공"],
+    cons: ["사용량에 따라 비용이 발생", "무료 플랜이 확인되지 않음", "지원 모델과 단가는 변경될 수 있음"],
+    tags: ["AI 코딩", "API 게이트웨이", "Claude Code", "Codex", "Gemini CLI", "토큰 비용"],
+    rating: 0, popularity: 18, dateAdded: "2026-12-21", featured: false, isNew: true,
+    freePlan: false, freeTrial: false, alternatives: ["cursor", "github-copilot"],
+  },
+
 ];
 
 export function getTool(slug: string) {
