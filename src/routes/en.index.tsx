@@ -29,6 +29,10 @@ const descriptions: Record<string, string> = {
   zapier: "A workflow automation platform that connects apps and automates repetitive tasks.",
   speechify: "A text-to-speech tool that turns documents and web pages into audio.",
   julius: "An AI data analyst for exploring spreadsheets, charts, and datasets with natural language.",
+  "hol-guard": "A free, open-source local security tool that reviews actions taken by supported AI coding agents.",
+  vidkr: "Create AI videos and images with multiple models. New accounts receive 200 free points.",
+  vellm: "Turn photos into short template-based AI videos with one-time credit packs.",
+  stemtab: "Separate vocals and instruments, then create draft sheet music and MIDI or MusicXML exports.",
 };
 
 const categoryLabels: Record<string, string> = {
