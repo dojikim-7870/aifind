@@ -37,7 +37,7 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Generate English route fallback files for static hosting
+      - name: Generate Korean and English route fallback files for static hosting
         run: |
           node <<'NODE'
           const fs = require('fs');
@@ -45,10 +45,19 @@ jobs:
           const config = fs.readFileSync('vite.config.ts', 'utf8');
           const routesMatch = config.match(/routes:\s*\[([\s\S]*?)\]/);
           if (!routesMatch) throw new Error('Could not read prerender routes from vite.config.ts');
-          const routes = [...routesMatch[1].matchAll(/"([^"]+)"/g)].map(m => m[1]).filter(r => r.startsWith('/en/') && r !== '/en/');
-          const source = '.output/public/en/index.html';
-          if (!fs.existsSync(source)) throw new Error('English homepage prerender file is missing: ' + source);
+          const routes = [...routesMatch[1].matchAll(/"([^"]+)"/g)]
+            .map(m => m[1])
+            .filter(r => r !== '/' && r !== '/en/');
+          const sources = {
+            ko: '.output/public/index.html',
+            en: '.output/public/en/index.html',
+          };
           for (const route of routes) {
+            const isEnglish = route.startsWith('/en/');
+            const source = isEnglish ? sources.en : sources.ko;
+            if (!fs.existsSync(source)) {
+              throw new Error('Prerendered ' + (isEnglish ? 'English' : 'Korean') + ' homepage is missing: ' + source);
+            }
             const target = path.join('.output/public', route.replace(/^\//, ''), 'index.html');
             if (fs.existsSync(target)) {
               console.log('Keeping prerendered route: ' + route);
@@ -56,8 +65,9 @@ jobs:
             }
             fs.mkdirSync(path.dirname(target), { recursive: true });
             fs.copyFileSync(source, target);
+            console.log('Created static fallback: ' + route);
           }
-          console.log('Created static entry files for ' + routes.length + ' English routes.');
+          console.log('Checked ' + routes.length + ' Korean and English routes.');
           NODE
         shell: bash
 
