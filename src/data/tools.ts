@@ -855,7 +855,7 @@ export const tools: AITool[] = [
 
   {
     id: "29", name: "EveryGen AI", slug: "everygen-ai",
-    description: "An AI creation workspace for generating images and videos from text or reference images.",
+    description: "텍스트나 참고 이미지를 활용해 이미지와 영상을 생성할 수 있는 AI 콘텐츠 제작 작업 공간입니다.",
     koreanDescription: "텍스트로 이미지를 만들고 참고 이미지를 편집하거나, 텍스트·이미지를 바탕으로 영상을 생성하는 AI 제작 서비스입니다. 가입 시 이미지 생성·편집용 20 크레딧을 1회 제공하며 30일 후 만료됩니다. 이후 크레딧 팩 또는 월간 구독이 필요할 수 있고, 영상 생성 비용은 모델·해상도·길이에 따라 달라집니다. everygen.ai와는 별개의 서비스입니다.",
     categories: ["image", "video", "shorts", "ads"], useCases: ["youtube", "shorts", "marketing", "sns"],
     targetUsers: ["영상 제작자", "숏폼 크리에이터", "마케터", "이미지 콘텐츠 제작자"],
