@@ -872,7 +872,7 @@ export const tools: AITool[] = [
   },
   {
     id: "30", name: "I Code Easy", slug: "icodeeasy",
-    description: "An API gateway that helps developers connect coding agents to AI models and track token usage.",
+    description: "개발자가 코딩 에이전트를 다양한 AI 모델에 연결하고 토큰 사용량을 추적할 수 있도록 지원하는 API 게이트웨이입니다.",
     koreanDescription: "Claude Code, Codex, Gemini CLI 등 개발용 AI 도구를 API 키 하나로 연결하고, 요청별 토큰 사용량과 캐시 비용을 확인할 수 있는 독립형 AI API 게이트웨이입니다. 사용량 기반 종량제 서비스이며, 확인 가능한 공식 요금 안내에서 무료 플랜은 확인되지 않았습니다.",
     categories: ["coding", "automation", "data"], useCases: ["dev", "work"],
     targetUsers: ["개발자", "AI 코딩 에이전트 사용자", "개발팀"],
