@@ -915,6 +915,7 @@ export const tools: AITool[] = [
     freePlan: false,
     freeTrial: true,
     alternatives: [],
+  },
 
 ];
 
