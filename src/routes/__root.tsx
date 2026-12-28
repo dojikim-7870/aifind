@@ -117,6 +117,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="ko">
       <head>
         <HeadContent />
+        <meta name='impact-site-verification' value='67535de7-75b5-448c-bd7a-b0dae3ff423d' />
         {/* Google Analytics */}
 <script
   async
