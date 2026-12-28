@@ -891,7 +891,7 @@ export const tools: AITool[] = [
     id: "31",
     name: "offr",
     slug: "offr",
-    description: "이력서와 지원 직무 정보를 바탕으로 실시간 면접 답변을 제안하는 AI 면접 도우미입니다.",
+    description: "A real-time AI interview assistant that detects interview questions and suggests answers based on your resume, target role, and notes.",
     koreanDescription: "Zoom, Google Meet, Microsoft Teams 등 화상 면접에서 질문을 감지하고 이력서·지원 직무·메모를 바탕으로 답변 초안을 제안하는 AI 면접 보조 도구입니다. 데스크톱 앱과 모바일 앱을 제공하며, 면접 시간 기준으로 요금이 부과됩니다.",
     categories: ["voice", "meeting", "writing", "personal"],
     useCases: ["work", "education"],
